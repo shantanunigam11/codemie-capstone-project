@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Basic Calculator</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="calculator" aria-labelledby="calculator-title">
+      <h1 id="calculator-title">Basic Calculator</h1>
+      <section class="calculator-panel" aria-label="Calculator">
+        <output id="calculator-display" class="display" data-testid="calculator-display" aria-live="polite">0</output>
+        <p id="calculator-message" class="message" data-testid="calculator-message" aria-live="assertive"></p>
+
+        <div class="keypad" aria-label="Calculator buttons">
+          <button type="button" class="key key-clear" data-key="clear" aria-label="Clear">C</button>
+          <button type="button" class="key key-operator" data-key="divide" aria-label="Divide">÷</button>
+          <button type="button" class="key key-operator" data-key="multiply" aria-label="Multiply">×</button>
+          <button type="button" class="key key-operator" data-key="subtract" aria-label="Subtract">−</button>
+
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-operator" data-key="add" aria-label="Add">+</button>
+
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-equals" data-key="equals" aria-label="Equals">=</button>
+
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-decimal" data-key="decimal" aria-label="Decimal point">.</button>
+
+          <button type="button" class="key key-zero" data-key="0">0</button>
+        </div>
+      </section>
+    </main>
+    <script src="src/calculator.js"></script>
+  </body>
+</html>
