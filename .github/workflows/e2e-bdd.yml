@@ -1,12 +1,12 @@
 name: e2e-bdd
 on:
   pull_request:
-    paths: 
-      - 'e2e/*+'
+    paths:
+      - 'e2e/**'
       - '.github/workflows/e2e-bdd.yml'
 permissions:
   contents: read
-jo`s:
+jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15

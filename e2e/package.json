@@ -4,6 +4,6 @@
   "devDependencies": {
     "@playwright/test": "^1.49.0",
     "playwright-bdd": "^8.0.0",
-    "http-server": "^14.1.11"
+    "http-server": "^14.1.1"
   }
 }
