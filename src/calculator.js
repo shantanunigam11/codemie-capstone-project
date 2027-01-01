@@ -321,12 +321,21 @@
     }
 
     documentRef.querySelectorAll("[data-key]").forEach((button) => {
+      // Keeps mouse clicks from taking focus, so a later Enter still means "equals".
+      button.addEventListener("mousedown", (event) => event.preventDefault());
       button.addEventListener("click", () => {
         render(calculator.press(button.getAttribute("data-key")));
       });
     });
 
     documentRef.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      // Enter on a focused button must activate that button, not "equals".
+      if (event.key === "Enter" && event.target.closest && event.target.closest("[data-key]")) {
+        return;
+      }
       const supported = /^[0-9]$/.test(event.key) || ["+", "-", "−", "*", "×", "/", "÷", ".", "Enter", "=", "Escape", "c", "C"].includes(event.key);
       if (!supported) {
         return;
@@ -341,6 +350,7 @@
 
   const api = {
     Calculator,
+    bindCalculator,
     evaluateExpression,
     formatExpression,
     formatNumber,
