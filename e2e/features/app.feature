@@ -1,5 +1,4 @@
 Feature: Calculator basic operations
-
   Background:
     Given I open the app
 
