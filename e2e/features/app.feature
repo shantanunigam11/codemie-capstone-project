@@ -3,14 +3,14 @@ Feature: Calculator basic operations
     Given I open the app
 
   @smoke
-  Scenario: Add two numbers using the calculator UI
+  Scenario: User can add two numbers
     When I click "button:text-is('7')"
     When I click "button:text-is('+')"
-    When I click "button:text-is('5')"
+    When I click "button:text-is('3')"
     When I click "button:text-is('=')"
-    Then "#display" should have value "12"
+    Then "#result" should contain text "10"
 
   @regression
-  Scenario: Clear the calculator display
+  Scenario: Calculator clear resets the display
     When I click "button:text-is('C')"
-    Then "#display" should have value "0"
+    Then "#result" should contain text "0"
