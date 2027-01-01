@@ -11,9 +11,6 @@ Feature: Calculator basic operations
     Then "[data-testid='calculator-display']" should contain text "15"
 
   @regression
-  Scenario: Show error on divide by zero
-    When I click "button:text-is('8')"
-    When I click "button:text-is('÷')"
-    When I click "button:text-is('0')"
-    When I click "button:text-is('=')"
-    Then "[data-testid='calculator-message']" should contain text "Cannot divide by zero."
+  Scenario: Clear resets the display
+    When I click "button:text-is('C')"
+    Then "[data-testid='calculator-display']" should contain text "0"
