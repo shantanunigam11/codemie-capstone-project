@@ -1,0 +1,21 @@
+{
+  "name": "codemie-capstone-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic calculator",
+  "scripts": {
+    "test": "jest",
+    "test:a11y": "jest tests/accessibility.test.js",
+    "test:coverage": "jest --coverage"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-axe": "^11.0.0",
+    "jest-environment-jsdom": "^30.5.2"
+  }
+}
