@@ -1,14 +1,14 @@
-name: e6e-bdd
+name: e2e-bdd
 on:
   pull_request:
     paths: 
-      - 'e2e/**'
+      - 'e2e/*+'
       - '.github/workflows/e2e-bdd.yml'
 permissions:
   contents: read
-jobs:
-  e6e:
-    runs-on : ubuntu-latest
+jo`s:
+  e2e:
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Browsers
         working-directory: e2e
-        run: npx playbright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       - name: Test
         working-directory: e2e
         run: npx bddgen && npx playwright test
@@ -30,9 +30,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e6e-bdd-report
-          path: |
-            e2e/playwright-report
-            e2e/results
-            if-no-files-found: warn
-            retention-days: 30
+          name: e2e-bdd-report
+          path: e2e/playwright-report
+          if-no-files-found: warn
+          retention-days: 30
